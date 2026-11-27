@@ -1,0 +1,29 @@
+rule_id: cmj.landing.v1
+version: "1.0.0"
+sport: "general fitness testing / <coach-confirmed discipline>"
+movement: countermovement_jump
+phase: landing
+required_landmarks: [hip, knee, ankle]
+required_view: side_90deg
+metric:
+  name: landing_knee_flexion_at_contact
+  definition: "angle(hip, knee, ankle) in image plane at first ground-contact frame"
+  units: deg
+reference:
+  source: "<coach-approved protocol and verified literature>"
+  population: "<age band and training level>"
+  status: experimental
+tolerance:
+  lower: null
+  upper: null
+  measurement_uncertainty: null
+quality_gate:
+  min_visibility: 0.6
+  max_interpolated_fraction: 0.15
+  max_bone_length_cv: null
+  min_fps: 60
+  max_camera_angle_deviation_deg: 10.0
+output_states: [within_protocol, review_indicated, insufficient_evidence]
+coach_cue: "<coach-reviewed wording pending pilot sign-off>"
+reviewed_by: null
+reviewed_at: null

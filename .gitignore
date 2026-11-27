@@ -1,0 +1,28 @@
+# Environment & secrets
+.env
+*.pem
+*.key
+
+# Athlete data & media (NEVER commit athlete data, videos, or consent records)
+data/
+*.mp4
+*.mov
+*.avi
+*.parquet
+*.db
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+
+*.egg-info/
+eval/outputs/

@@ -1,0 +1,29 @@
+rule_id: cmj.height.v1
+version: "1.0.0"
+sport: "general fitness testing / youth athletics"
+movement: countermovement_jump
+phase: flight
+required_landmarks: [left_ankle, right_ankle, left_heel, right_heel, left_hip, right_hip]
+required_view: side_90deg
+metric:
+  name: jump_height_flight_time
+  definition: "h = g * t^2 / 8 where t is takeoff-to-landing flight duration (g = 9.81 m/s^2)"
+  units: cm
+reference:
+  source: "CMJ Protocol v0.1 (side-view flight-time pilot; jump-mat validation pending)"
+  population: "youth and developing athletes (protocol-matched same-athlete baseline)"
+  status: coach_reviewed
+tolerance:
+  lower: 10.0
+  upper: 80.0
+  measurement_uncertainty: 2.0
+quality_gate:
+  min_visibility: 0.6
+  max_interpolated_fraction: 0.15
+  max_bone_length_cv: 0.12
+  min_fps: 60
+  max_camera_angle_deviation_deg: 10.0
+output_states: [within_protocol, review_indicated, insufficient_evidence]
+coach_cue: "Review takeoff and landing contact frames alongside independent jump-mat reference when available."
+reviewed_by: "pilot-protocol-review"
+reviewed_at: "2026-01-15"

@@ -1,0 +1,46 @@
+[project]
+name = "athletelens-backend"
+version = "0.1.0"
+description = "AthleteLens AI — Coach-reviewable movement assessment & longitudinal monitoring API"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "pydantic>=2.8.0",
+    "pydantic-settings>=2.4.0",
+    "sqlalchemy>=2.0.32",
+    "alembic>=1.13.2",
+    "psycopg[binary]>=3.2.1",
+    "python-multipart>=0.0.9",
+    "PyYAML>=6.0.2",
+    "numpy>=1.26.4",
+    "scipy>=1.14.0",
+    "pandas>=2.2.2",
+    "pyarrow>=17.0.0",
+    "opencv-python-headless>=4.10.0.84",
+    "httpx>=0.27.2",
+    "reportlab>=4.2.2",
+    "structlog>=24.4.0",
+    "arq>=0.26.1",
+    "redis>=5.0.8",
+    "PyJWT>=2.9.0",
+    "passlib[bcrypt]>=1.7.4",
+]
+
+[project.optional-dependencies]
+pose = ["mediapipe>=0.10.14"]
+ml = ["scikit-learn>=1.5.1"]
+dev = [
+    "pytest>=8.3.2",
+    "hypothesis>=6.112.0",
+    "ruff>=0.6.4",
+    "mypy>=1.11.2",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["..", "."]
+testpaths = ["tests"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]

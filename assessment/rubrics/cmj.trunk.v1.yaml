@@ -1,0 +1,29 @@
+rule_id: cmj.trunk.v1
+version: "1.0.0"
+sport: "general fitness testing"
+movement: countermovement_jump
+phase: descent_nadir
+required_landmarks: [shoulder, hip]
+required_view: side_90deg
+metric:
+  name: trunk_inclination_at_lowest_point
+  definition: "angle of shoulder-hip line relative to image vertical at lowest countermovement point"
+  units: deg
+reference:
+  source: "CMJ Protocol v0.1 exploratory descriptive metric"
+  population: "youth and developing athletes"
+  status: experimental
+tolerance:
+  lower: null
+  upper: null
+  measurement_uncertainty: null
+quality_gate:
+  min_visibility: 0.6
+  max_interpolated_fraction: 0.15
+  max_bone_length_cv: null
+  min_fps: 60
+  max_camera_angle_deviation_deg: 10.0
+output_states: [within_protocol, review_indicated, insufficient_evidence]
+coach_cue: "Descriptive trunk inclination in 2D side view; not a 3D anatomical spine angle."
+reviewed_by: null
+reviewed_at: null
